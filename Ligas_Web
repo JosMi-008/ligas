@@ -1,0 +1,17 @@
+import requests
+from bs4 import BeautifulSoup
+
+#1. Definir la URL
+url = 'https://www.aprende.network/ligas.html'
+
+#2. Realizar la solicitud GET para obtener el HTML
+respuesta = requests.get(url)
+
+#3. Analiza el contenido con BeatifulSoup
+sopa = BeautifulSoup(respuesta.content, 'html.parser')
+
+#4. Extraer datos (por ejemplo, todos los enlaces 'a')
+enlaces = sopa.find_all('a')
+
+for enlace in enlaces:
+	print(enlace.get('href'))
